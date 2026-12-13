@@ -1,8 +1,8 @@
-# Coffee Voting Leaderboard
+# Coffee Voting System
 
 A Flask + SQLite voting web app where every click atomically increments the vote count in SQLite, sorts the coffee leaderboard live, and highlights the current leader.
 
-![Coffee Voting Leaderboard Screenshot](docs/screenshot.png)
+![Coffee Voting System Screenshot](docs/screenshot.png)
 
 ## Features
 

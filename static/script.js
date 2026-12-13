@@ -42,7 +42,6 @@ function renderItems() {
         const isLeader = maxVotes > 0 && item.votes === maxVotes;
         const li = document.createElement("li");
         li.className = isLeader ? "coffee-card is-leader" : "coffee-card";
-        li.dataset.itemId = String(item.id);
 
         const rank = document.createElement("div");
         rank.className = "rank-badge";
