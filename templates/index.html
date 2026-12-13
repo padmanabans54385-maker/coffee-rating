@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Vote &amp; Star Reviews</title>
+    <title>Coffee Voting Leaderboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="page-shell">
         <header class="hero">
             <div class="hero-badge">Live SQLite Leaderboard</div>
-            <h1>Coffee Vote &amp; Star Reviews</h1>
+            <h1>Coffee Voting Leaderboard</h1>
             <p class="hero-subtitle">
-                Every click casts a vote saved directly in SQLite. Vote for your favorite roast and leave a star rating below.
+                Every click casts a vote stored directly in SQLite. Vote for your favorite coffee below!
             </p>
             <div class="hero-stats" aria-live="polite">
                 <span class="stat-pill">Total Votes: <strong id="total-votes">0</strong></span>
@@ -20,91 +20,17 @@
             </div>
         </header>
 
-        <main class="main-grid">
+        <main>
             <section class="panel leaderboard-panel" aria-labelledby="leaderboard-heading">
                 <div class="panel-header">
-                    <div>
-                        <h2 id="leaderboard-heading">Coffee Leaderboard</h2>
-                        <p class="panel-desc">Sorted automatically by votes. Fast clicks are all counted on the server.</p>
-                    </div>
+                    <h2 id="leaderboard-heading">Coffee Standings</h2>
+                    <p class="panel-desc">Sorted automatically by votes from the server. Fast repeated clicks are all counted.</p>
                 </div>
 
                 <ul id="coffee-list" class="coffee-list" aria-live="polite">
                     <li class="loading-state">Loading coffees...</li>
                 </ul>
             </section>
-
-            <aside class="sidebar">
-                <section class="panel review-form-panel" aria-labelledby="review-form-heading">
-                    <h2 id="review-form-heading">Leave a Star Review</h2>
-                    <p class="panel-desc">Pick a coffee and tap the stars to rate it from 1 to 5.</p>
-
-                    <form id="review-form" class="review-form" novalidate>
-                        <div class="field-group">
-                            <label for="review-coffee">Coffee</label>
-                            <select id="review-coffee" name="coffee" required></select>
-                        </div>
-
-                        <div class="field-group">
-                            <span class="field-label" id="star-rating-label">Your Star Rating</span>
-                            <div
-                                id="star-picker"
-                                class="star-picker"
-                                role="radiogroup"
-                                aria-labelledby="star-rating-label"
-                            >
-                                <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
-                                    <svg viewBox="0 0 24 24" class="star-svg" aria-hidden="true">
-                                        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
-                                    <svg viewBox="0 0 24 24" class="star-svg" aria-hidden="true">
-                                        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
-                                    <svg viewBox="0 0 24 24" class="star-svg" aria-hidden="true">
-                                        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
-                                    <svg viewBox="0 0 24 24" class="star-svg" aria-hidden="true">
-                                        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-                                    </svg>
-                                </button>
-                                <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">
-                                    <svg viewBox="0 0 24 24" class="star-svg" aria-hidden="true">
-                                        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div id="star-hint" class="star-hint">Select 1 to 5 stars</div>
-                        </div>
-
-                        <div class="field-group">
-                            <label for="review-comment">Tasting Note <span class="optional-tag">(optional)</span></label>
-                            <textarea
-                                id="review-comment"
-                                name="comment"
-                                rows="2"
-                                maxlength="300"
-                                placeholder="Smooth crema, rich aroma..."
-                            ></textarea>
-                        </div>
-
-                        <button type="submit" class="submit-review-btn">Submit Star Review</button>
-                        <p id="review-feedback" class="feedback-msg" role="status" aria-live="polite"></p>
-                    </form>
-                </section>
-
-                <section class="panel reviews-feed-panel" aria-labelledby="reviews-heading">
-                    <h2 id="reviews-heading">Recent Star Reviews</h2>
-                    <ul id="reviews-list" class="reviews-list">
-                        <li class="empty-reviews">No star reviews yet. Be the first to rate a coffee!</li>
-                    </ul>
-                </section>
-            </aside>
         </main>
     </div>
 
